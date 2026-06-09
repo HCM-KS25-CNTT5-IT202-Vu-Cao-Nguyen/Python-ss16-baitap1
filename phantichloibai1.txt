@@ -1,0 +1,64 @@
+Tại sao raw_diagnosis.strip() và raw_diagnosis.title() không làm thay đổi raw_diagnosis?
+Trong Python, String là kiểu dữ liệu bất biến (Immutable).
+Điều đó có nghĩa là các phương thức như:
+
+strip()
+title()
+upper()
+lower()
+replace()
+
+không sửa trực tiếp chuỗi ban đầu mà tạo ra một chuỗi mới rồi trả về kết quả.
+Ví dụ:
+text = "  hello world  "
+text.strip()
+print(text)
+Kết quả:
+
+"  hello world  "
+
+Chuỗi ban đầu vẫn giữ nguyên vì kết quả của strip() không được lưu lại.
+
+Câu 2: Cần sửa cú pháp gán như thế nào?
+Phải gán lại giá trị trả về của các hàm xử lý chuỗi:
+raw_diagnosis = raw_diagnosis.strip()
+raw_diagnosis = raw_diagnosis.title()
+Hoặc viết gọn:
+
+raw_diagnosis = raw_diagnosis.strip().title()
+
+Khi đó:
+
+"  viEm phE QUan  "
+
+sẽ trở thành:
+
+"Viem Phe Quan"
+
+
+Câu 3: extend() hoạt động như thế nào với String?
+extend() thêm từng phần tử của iterable vào list.
+Chuỗi (String) là một iterable, nên Python sẽ duyệt từng ký tự:
+name = "Viem Phe Quan"
+lst = []
+lst.extend(name)
+print(lst)
+
+Kết quả:
+
+['V', 'i', 'e', 'm', ' ', 'P', 'h', 'e', ' ', 'Q', 'u', 'a', 'n']
+
+Vì vậy trong chương trình, toàn bộ chuỗi bị tách thành từng ký tự riêng lẻ rồi đưa vào danh sách.
+
+
+
+Câu 4: Cần thay extend() bằng gì?
+Để thêm nguyên vẹn một chuỗi vào cuối danh sách, phải dùng:
+append()
+Ví dụ:
+lst = ["Sốt Xuất Huyết"]
+lst.append("Viem Phe Quan")
+print(lst)
+Kết quả:
+
+['Sốt Xuất Huyết', 'Viem Phe Quan']
